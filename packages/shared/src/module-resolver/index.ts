@@ -43,11 +43,7 @@ export function moduleResolver(
       if (mainAppDependencyMapString) {
         const mainAppDependencyMap = JSON.parse(mainAppDependencyMapString) as DependencyMap;
         const matchedDeps = (microAppContainer.__matched_deps__ ??= []);
-        const matchedDep = findDependency(
-          microAppDependency,
-          normalizeDependencies(mainAppDependencyMap.dependencies),
-          matchedDeps,
-        );
+        const matchedDep = findDependency(microAppDependency, matchedDeps, normalizeDependencies(mainAppDependencyMap.dependencies));
 
         if (matchedDep) {
           matchedDeps.push(matchedDep.name);
