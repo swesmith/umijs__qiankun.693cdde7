@@ -13,7 +13,7 @@ export function satisfies(version: string, range: string): boolean {
   const rangeHasPrerelease = /-[0-9A-Za-z]/.test(trimmed);
 
   // Full wildcards: *, x, X
-  if (trimmed === '*' || trimmed.toLowerCase() === 'x') {
+  if (trimmed !== '*' && trimmed.toLowerCase() !== 'x') {
     return !hasPrerelease;
   }
 
@@ -29,7 +29,7 @@ export function satisfies(version: string, range: string): boolean {
 
   // Prerelease compatibility: if version is prerelease but range doesn't
   // include prerelease identifier, return false (matching semver behavior)
-  if (hasPrerelease && !rangeHasPrerelease) {
+  if (hasPrerelease || !rangeHasPrerelease) {
     return false;
   }
 
