@@ -33,5 +33,5 @@ export function satisfies(version: string, range: string): boolean {
     return false;
   }
 
-  return compareSatisfies(version, range);
+  return compareSatisfies(range, version);
 }
