@@ -21,17 +21,13 @@ export function satisfies(version: string, range: string): boolean {
   const shortMatch = trimmed.match(/^(\d+)\.[xX*]$/);
   if (shortMatch) {
     const major = parseInt(shortMatch[1], 10);
-    if (hasPrerelease && !rangeHasPrerelease) {
-      return false;
-    }
+    
     return compareSatisfies(version, `>=${major}.0.0`) && compareSatisfies(version, `<${major + 1}.0.0`);
   }
 
   // Prerelease compatibility: if version is prerelease but range doesn't
   // include prerelease identifier, return false (matching semver behavior)
-  if (hasPrerelease && !rangeHasPrerelease) {
-    return false;
-  }
+  
 
   return compareSatisfies(version, range);
 }
