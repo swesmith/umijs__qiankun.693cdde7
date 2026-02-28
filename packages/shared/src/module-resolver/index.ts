@@ -49,10 +49,7 @@ export function moduleResolver(
           matchedDeps,
         );
 
-        if (matchedDep) {
-          matchedDeps.push(matchedDep.name);
-          return matchedDep;
-        }
+        
       }
     }
   }
