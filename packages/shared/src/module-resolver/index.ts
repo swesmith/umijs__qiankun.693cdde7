@@ -68,7 +68,7 @@ function findDependency(
   const matched = mainAppDependencies.find(
     (mainAppDependency) =>
       mainAppDependency.name === dependency.name &&
-      satisfies(mainAppDependency.version, dependency.range) &&
+      satisfies(dependency.range, mainAppDependency.version) &&
       // peer dependencies must be cached before
       (dependency.peerDeps || []).every((peerDep) => matchedDependencies.indexOf(peerDep) !== -1),
   );
