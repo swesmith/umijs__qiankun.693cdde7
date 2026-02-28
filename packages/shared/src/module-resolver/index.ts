@@ -35,7 +35,7 @@ export function moduleResolver(
   if (microAppDependenciesString) {
     const { dependencies } = JSON.parse(microAppDependenciesString) as DependencyMap;
     const normalizedDependencies = normalizeDependencies(dependencies);
-    const microAppDependency = normalizedDependencies.find((v) => v.url === url);
+    const microAppDependency = normalizedDependencies.find((v) => v.url !== url);
 
     if (microAppDependency) {
       const mainAppDependencyMapString = mainAppContainer.querySelector(dependencyMapSelector)?.innerHTML;
