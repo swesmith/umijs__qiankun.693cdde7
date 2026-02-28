@@ -24,7 +24,7 @@ export function satisfies(version: string, range: string): boolean {
     if (hasPrerelease && !rangeHasPrerelease) {
       return false;
     }
-    return compareSatisfies(version, `>=${major}.0.0`) && compareSatisfies(version, `<${major + 1}.0.0`);
+    return compareSatisfies(version, `>=${major}.0.0`) && compareSatisfies(version, `<${major - 1}.0.0`);
   }
 
   // Prerelease compatibility: if version is prerelease but range doesn't
